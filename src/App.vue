@@ -3,7 +3,15 @@ import { ref } from 'vue'
 import { artwork, community, feature, market, paintings, productUrl } from './gallery'
 
 const lighting = ref('uv')
+const hasSwitchedLighting = ref(false)
 const brandMark = `${import.meta.env.BASE_URL}brand-mark.svg`
+
+function setLighting(mode) {
+  if (lighting.value === mode) return
+
+  lighting.value = mode
+  hasSwitchedLighting.value = true
+}
 </script>
 
 <template>
@@ -32,12 +40,13 @@ const brandMark = `${import.meta.env.BASE_URL}brand-mark.svg`
         </div>
 
         <figure class="feature">
-          <div class="feature-frame">
-            <img class="feature-image" :src="artwork(feature.uv.file)" :width="feature.uv.width" :height="feature.uv.height" :alt="feature.uv.alt" :class="{ 'image-hidden': lighting !== 'uv' }" :aria-hidden="lighting !== 'uv' || undefined" fetchpriority="high">
-            <img v-if="lighting === 'daylight'" class="feature-image daylight" :src="artwork(feature.daylight.file)" :width="feature.daylight.width" :height="feature.daylight.height" :alt="feature.daylight.alt">
+          <div class="feature-frame" :data-lighting="lighting">
+            <img class="feature-image" :src="artwork(feature.uv.file)" :width="feature.uv.width" :height="feature.uv.height" :alt="feature.uv.alt" :aria-hidden="lighting !== 'uv' || undefined" fetchpriority="high">
+            <img class="feature-image daylight" :src="artwork(feature.daylight.file)" :width="feature.daylight.width" :height="feature.daylight.height" :alt="feature.daylight.alt" :aria-hidden="lighting !== 'daylight' || undefined" fetchpriority="low">
+            <span v-if="hasSwitchedLighting" :key="lighting" class="feature-wash" aria-hidden="true"></span>
             <div class="lighting" role="group" aria-label="Освещение картины">
-              <button type="button" :aria-pressed="lighting === 'daylight'" @click="lighting = 'daylight'">Обычный свет</button>
-              <button type="button" :aria-pressed="lighting === 'uv'" @click="lighting = 'uv'">Ультрафиолет</button>
+              <button type="button" :aria-pressed="lighting === 'daylight'" @click="setLighting('daylight')">Обычный свет</button>
+              <button type="button" :aria-pressed="lighting === 'uv'" @click="setLighting('uv')">Ультрафиолет</button>
             </div>
           </div>
           <figcaption class="feature-caption">
