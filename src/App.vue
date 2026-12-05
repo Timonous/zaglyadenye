@@ -1,10 +1,12 @@
 <script setup>
 import { ref } from 'vue'
+import ArrowIcon from './ArrowIcon.vue'
 import { artwork, community, feature, market, paintings, productUrl } from './gallery'
 
 const lighting = ref('uv')
 const hasSwitchedLighting = ref(false)
 const brandMark = `${import.meta.env.BASE_URL}brand-mark.svg`
+const vkLogo = `${import.meta.env.BASE_URL}vk-logo.svg`
 
 function setLighting(mode) {
   if (lighting.value === mode) return
@@ -25,7 +27,9 @@ function setLighting(mode) {
         <a href="#works">Картины</a>
         <a href="#about">О художнице</a>
       </nav>
-      <a class="header-vk" :href="community">ВКонтакте <span aria-hidden="true">↗</span></a>
+      <a class="header-vk" :href="community" aria-label="Галерея «Загляденье» ВКонтакте">
+        <img :src="vkLogo" width="28" height="28" alt="">
+      </a>
     </div>
   </header>
 
@@ -36,7 +40,7 @@ function setLighting(mode) {
           <p class="eyebrow">Галерея Жанны</p>
           <h1 id="hero-title">Картины в другом <em>свете</em></h1>
           <p class="lead">Авторские картины флуоресцентным акрилом. Под ультрафиолетом краски начинают светиться и знакомые сюжеты меняются.</p>
-          <a class="button primary" href="#works">Смотреть картины <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="#works">Смотреть картины <ArrowIcon direction="down" /></a>
         </div>
 
         <figure class="feature">
@@ -50,7 +54,7 @@ function setLighting(mode) {
             </div>
           </div>
           <figcaption class="feature-caption">
-            <a :href="productUrl(feature.id)">«{{ feature.title }}» <span aria-hidden="true">↗</span></a>
+            <a :href="productUrl(feature.id)">«{{ feature.title }}» <ArrowIcon width="12" height="12" /></a>
             <span>{{ feature.material }} · {{ feature.size }}</span>
           </figcaption>
         </figure>
@@ -63,7 +67,7 @@ function setLighting(mode) {
           <h2 id="works-title">Работы в галерее</h2>
           <p>Цены и наличие — в магазине ВКонтакте.</p>
         </div>
-        <a class="button outline" :href="market">Весь каталог <span aria-hidden="true">↗</span></a>
+        <a class="button outline" :href="market">Весь каталог <ArrowIcon /></a>
       </div>
       <ul class="work-list">
         <li v-for="painting in paintings" :key="painting.id">
@@ -73,7 +77,7 @@ function setLighting(mode) {
             </div>
             <div class="work-meta">
               <div><h3>{{ painting.title }}</h3><p>{{ painting.material }}</p></div>
-              <span class="work-arrow" aria-hidden="true">↗</span>
+              <span class="work-arrow"><ArrowIcon /></span>
             </div>
           </a>
         </li>
@@ -86,7 +90,7 @@ function setLighting(mode) {
         <div class="about-copy">
           <p>Жанна с детства увлекается творчеством. Для галереи «Загляденье» она пишет картины флуоресцентным акрилом. В «Нимфе» сочетает аэрографию и свободную роспись.</p>
           <p>Если вам понравилась картина, откройте её в магазине или напишите Жанне через сообщество ВКонтакте. Там можно уточнить детали покупки и доставки.</p>
-          <a class="button outline" :href="community">Связаться ВКонтакте <span aria-hidden="true">↗</span></a>
+          <a class="button outline" :href="community">Связаться ВКонтакте <ArrowIcon /></a>
         </div>
       </div>
     </section>
@@ -94,6 +98,6 @@ function setLighting(mode) {
 
   <footer class="container footer">
     <a class="brand" href="#top"><img class="brand-mark" :src="brandMark" width="32" height="32" alt="">Загляденье</a>
-    <a href="#top">К началу <span aria-hidden="true">↑</span></a>
+    <a href="#top">К началу <ArrowIcon direction="up" /></a>
   </footer>
 </template>
