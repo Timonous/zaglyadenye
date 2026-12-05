@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <g id="mark" fill="none" stroke-linejoin="round">
+      <path d="M28 17a6 6 0 0 1 8 0l11 12a5 5 0 0 1 0 6L36 47a6 6 0 0 1-8 0L17 35a5 5 0 0 1 0-6Z"/>
+      <path d="M32 22c3.5 0 9 6.7 9 10s-5.5 10-9 10-9-6.7-9-10 5.5-10 9-10Z"/>
+      <ellipse cx="32" cy="8" rx="2.7" ry="4.7"/>
+      <ellipse cx="22" cy="14" rx="2.5" ry="3.8" transform="rotate(-42 22 14)"/>
+      <ellipse cx="42" cy="14" rx="2.5" ry="3.8" transform="rotate(42 42 14)"/>
+      <ellipse cx="32" cy="56" rx="2.7" ry="4.7"/>
+      <ellipse cx="22" cy="50" rx="2.5" ry="3.8" transform="rotate(42 22 50)"/>
+      <ellipse cx="42" cy="50" rx="2.5" ry="3.8" transform="rotate(-42 42 50)"/>
+    </g>
+  </defs>
+  <use href="#mark" stroke="#ffcf15" stroke-width="4" opacity=".8" filter="url(#glow)"/>
+  <use href="#mark" stroke="#fff078" stroke-width="2.4"/>
+</svg>

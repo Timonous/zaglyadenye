@@ -27,8 +27,8 @@ img { display: block; max-width: 100%; }
 
 .header { position: relative; z-index: 1; border-bottom: 1px solid var(--line); }
 .header-inner { min-height: 75px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: inline-flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 800; letter-spacing: -.05em; }
-.spark { width: 22px; height: 22px; flex: none; background: var(--accent); clip-path: polygon(50% 0, 60% 36%, 100% 50%, 60% 62%, 50% 100%, 38% 62%, 0 50%, 38% 36%); }
+.brand { display: inline-flex; align-items: center; gap: 7px; font-size: 19px; font-weight: 800; letter-spacing: -.05em; }
+.brand-mark { flex: none; }
 .header nav { display: flex; gap: 36px; }
 .header nav a, .footer > a:last-child { color: var(--muted); font-size: 14px; font-weight: 650; }
 .header a:hover, .footer a:hover { color: var(--accent); }

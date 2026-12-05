@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { artwork, community, feature, market, paintings, productUrl } from './gallery'
 
 const lighting = ref('uv')
+const brandMark = `${import.meta.env.BASE_URL}brand-mark.svg`
 </script>
 
 <template>
@@ -10,7 +11,7 @@ const lighting = ref('uv')
   <header id="top" class="header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Загляденье, к началу страницы">
-        <span class="spark" aria-hidden="true"></span>Загляденье
+        <img class="brand-mark" :src="brandMark" width="32" height="32" alt="">Загляденье
       </a>
       <nav aria-label="Навигация по странице">
         <a href="#works">Картины</a>
@@ -83,7 +84,7 @@ const lighting = ref('uv')
   </main>
 
   <footer class="container footer">
-    <a class="brand" href="#top"><span class="spark" aria-hidden="true"></span>Загляденье</a>
+    <a class="brand" href="#top"><img class="brand-mark" :src="brandMark" width="32" height="32" alt="">Загляденье</a>
     <a href="#top">К началу <span aria-hidden="true">↑</span></a>
   </footer>
 </template>
