@@ -43,15 +43,15 @@ function setLighting(mode) {
           <a class="button primary" href="#works">Смотреть картины <ArrowIcon direction="down" /></a>
         </div>
 
-        <figure class="feature">
-          <div class="feature-frame" :data-lighting="lighting">
+        <figure class="feature" :data-lighting="lighting">
+          <div class="feature-frame">
             <img class="feature-image" :src="artwork(feature.uv.file)" :width="feature.uv.width" :height="feature.uv.height" :alt="feature.uv.alt" :aria-hidden="lighting !== 'uv' || undefined" fetchpriority="high">
             <img class="feature-image daylight" :src="artwork(feature.daylight.file)" :width="feature.daylight.width" :height="feature.daylight.height" :alt="feature.daylight.alt" :aria-hidden="lighting !== 'daylight' || undefined" fetchpriority="low">
             <span v-if="hasSwitchedLighting" :key="lighting" class="feature-wash" aria-hidden="true"></span>
-            <div class="lighting" role="group" aria-label="Освещение картины">
-              <button type="button" :aria-pressed="lighting === 'daylight'" @click="setLighting('daylight')">Обычный свет</button>
-              <button type="button" :aria-pressed="lighting === 'uv'" @click="setLighting('uv')">Ультрафиолет</button>
-            </div>
+          </div>
+          <div class="lighting" role="group" aria-label="Освещение картины">
+            <button type="button" :aria-pressed="lighting === 'daylight'" @click="setLighting('daylight')">Обычный свет</button>
+            <button type="button" :aria-pressed="lighting === 'uv'" @click="setLighting('uv')">Ультрафиолет</button>
           </div>
           <figcaption class="feature-caption">
             <a :href="productUrl(feature.id)">«{{ feature.title }}» <ArrowIcon width="12" height="12" /></a>
